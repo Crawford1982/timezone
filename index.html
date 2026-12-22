@@ -20,11 +20,14 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Time Zone Overlap Calculator: Find Meeting Hours">
-    <meta property="og:description" content="Find sharedPick two or more cities and see the hours when everyone is awake, with the overlap shown on a single strip. Free, no account needed, shareable link.ta property="og:url" content="https://synczones.app/">
+    <meta property="og:description" content="Pick two or more cities and see the hours when everyone is awake, with the overlap shown on a single strip. Free, no account needed, shareable link.">
     <meta property="og:image" content="https://synczones.app/og-image.png">
     <meta property="og:site_name" content="SyncZones">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Time Zone OverlapTime Zone Overlap Calculator: Find Meeting Hourse="twitter:description" content="Find shared working hours acPick two or more cities and see the hours when everyone is awake, with the overlap shown on a single strip. Free, no account needed, shareable link.image" content="https://synczones.app/og-image.png">
+    <meta name="twitter:title" content="Time Zone Overlap Calculator: Find Meeting Hours">
+    <meta property="og:url" content="https://synczones.app/">
+    <meta name="twitter:description" content="Pick two or more cities and see the hours when everyone is awake, with the overlap shown on a single strip. Free, no account needed, shareable link.">
+    <meta name="twitter:image" content="https://synczones.app/og-image.png">
 
     <!-- Structured Data: WebApplication -->
     <script type="application/ld+json">
@@ -150,12 +153,6 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 </head>
 <body class="bg-slate-900 text-slate-200 min-h-screen flex flex-col font-sans selection:bg-emerald-500/30 pb-16">
 
-    <!-- Sponsored Banner — replace href and text with your advertiser details -->
-    <div class="bg-indigo-600 text-white text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
-        <i data-lucide="zap" class="w-4 h-4"></i>
-        Want to reach remote team leads? <a href="/advertise/" class="underline ml-1 hover:text-indigo-200 transition-colors">Advertise on SyncZones →</a>
-    </div>
-
     <main class="flex-grow container mx-auto px-4 py-12 max-w-5xl">
         <!-- Hero Section -->
         <div class="text-center mb-12">
@@ -188,7 +185,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
                     <input type="date" id="date-input" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all">
                 </div>
 
-                <div class="flex gap-2 w-full md:w-auto">
+                <div class="flex flex-wrap gap-2 w-full md:w-auto">
                     <button id="copy-link-btn" class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold transition-all shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/40 hover:scale-105 whitespace-nowrap">
                         <i data-lucide="share-2" class="w-5 h-5"></i>
                         <span>Share With Team</span>
@@ -289,6 +286,11 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 </main>
+    <!-- Sponsored Banner — replace href and text with your advertiser details -->
+    <div class="bg-indigo-600 text-white text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+        Want to reach remote team leads? <a href="/advertise/" class="underline ml-1 hover:text-indigo-200 transition-colors">Advertise on SyncZones →</a>
+    </div>
 
     <!-- About / Static SEO Section -->
     <section class="max-w-5xl mx-auto px-4 py-12" aria-label="About SyncZones">
@@ -391,6 +393,9 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
             We use cookies to improve your experience and analyze site traffic. 
             <button onclick="openPrivacyModal()" class="text-emerald-400 hover:underline">Read our Privacy Policy</button>.
         </p>
+        <button onclick="declineCookies()" class="border border-slate-600 text-slate-300 hover:bg-slate-700 px-6 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+            Decline
+        </button>
         <button onclick="acceptCookies()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
             Accept
         </button>
@@ -525,6 +530,11 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
             document.getElementById('consent-banner').classList.add('hidden');
         }
 
+        window.declineCookies = function() {
+            localStorage.setItem('cookieConsent', 'false');
+            document.getElementById('consent-banner').classList.add('hidden');
+        }
+
         window.openPrivacyModal = function() {
             const modal = document.getElementById('privacy-modal');
             const content = document.getElementById('privacy-modal-content');
@@ -575,11 +585,11 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
                         }
                     } catch (e) {
                         const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-                        selectedZones = [{ tz: localTz, alias: '' }];
+                        selectedZones = startingZones(localTz);
                     }
                 } else {
                     const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-                    selectedZones = [{ tz: localTz, alias: '' }];
+                    selectedZones = startingZones(localTz);
                 }
                 updateURL();
             }
@@ -784,6 +794,12 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
             const tzDate = new Date(date.toLocaleString('en-US', { timeZone: tz }));
             const utcDate = new Date(date.toLocaleString('en-US', { timeZone: 'UTC' }));
             return (tzDate - utcDate) / 60000;
+        }
+
+        // First visit: show a second city so there is an overlap to look at straight away
+        function startingZones(localTz) {
+            const partner = localTz.startsWith('America/') ? 'Europe/London' : 'America/New_York';
+            return [{ tz: localTz, alias: '' }, { tz: partner, alias: '' }];
         }
 
         function renderTimeline() {
