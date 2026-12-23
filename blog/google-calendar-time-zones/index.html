@@ -39,7 +39,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   "author": {"@type": "Person", "name": "James Crawford", "url": "https://synczones.app/about/"},
   "publisher": {"@type": "Organization", "name": "SyncZones", "url": "https://synczones.app"},
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-23",
   "mainEntityOfPage": "https://synczones.app/blog/google-calendar-time-zones/",
   "keywords": "google calendar time zones, google calendar time zone settings, schedule meeting different time zones, event time zone, working hours"
 }</script>
@@ -199,13 +199,13 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 
   <h2 id="recurring">Recurring meetings and the DST gap</h2>
   <p>Most "the meeting moved by an hour" complaints share a cause: a recurring event set to a particular time zone while one side changes clocks on a different date from the other. Google's help page says it uses UTC internally and that you always see events in your local time; it also warns that events in past or future years might not reflect DST changes, and that events created before a time zone change was known may be in the wrong zone. It does not promise that every recurring event survives a DST change at the hour you expect, so check the affected week directly.</p>
-  <p>The most common trap for European and North American teams is the spring gap. In 2026 the United States moves to daylight time on <strong>March 8</strong>, while the UK and most of Europe wait until <strong>March 29</strong>. During those three weeks, a New York–London offset is one hour narrower than usual. Our guide to <a href="/blog/dst-gap-us-europe-meetings/">the three-week DST gap</a> lists the dates and pairs affected, and our <a href="/blog/schedule-meetings-outlook-time-zones/">Outlook and Teams guide</a> covers what happens to a recurring meeting that crosses the gap and how to repair one occurrence without shifting the rest of the series.</p>
+  <p>The most common trap for European and North American teams is the spring gap. In 2027 the United States moves to daylight time on <strong>March 14</strong>, while the UK and most of Europe wait until <strong>March 28</strong>. During those two weeks, a New York–London offset is one hour narrower than usual. Our guide to <a href="/blog/dst-gap-us-europe-meetings/">the US–Europe DST gap</a> lists the dates and pairs affected, and our <a href="/blog/schedule-meetings-outlook-time-zones/">Outlook and Teams guide</a> covers what happens to a recurring meeting that crosses the gap and how to repair one occurrence without shifting the rest of the series.</p>
   <div class="table-scroll" role="region" aria-label="Recurring meeting behaviour during the DST gap" tabindex="0">
 <table>
     <thead><tr><th>If the recurring event is set to</th><th>What happens during the gap</th><th>Who should change it</th></tr></thead>
     <tbody>
-      <tr><td>A European local hour</td><td>Europe stays on the same wall clock; US attendees see the meeting an hour earlier for three weeks</td><td>No change needed if the European hour is the one that must hold</td></tr>
-      <tr><td>A US local hour</td><td>US stays on the same wall clock; European attendees see it an hour later for three weeks</td><td>No change needed if the US hour is the one that must hold</td></tr>
+      <tr><td>A European local hour</td><td>Europe stays on the same wall clock; US attendees see the meeting an hour later for two weeks</td><td>No change needed if the European hour is the one that must hold</td></tr>
+      <tr><td>A US local hour</td><td>US stays on the same wall clock; European attendees see it an hour earlier for two weeks</td><td>No change needed if the US hour is the one that must hold</td></tr>
       <tr><td>A fixed UTC instant</td><td>The instant stays fixed while local hours on both sides move</td><td>Review whether the new local hours still work for everyone</td></tr>
     </tbody>
   </table>
@@ -277,7 +277,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <h3>More from the SyncZones blog</h3>
     <ul>
       <li><a href="/blog/schedule-meetings-outlook-time-zones/">Schedule Meetings Across Time Zones in Outlook &amp; Teams</a></li>
-      <li><a href="/blog/dst-gap-us-europe-meetings/">The 3-Week DST Gap: Why US–Europe Meetings Break in March</a></li>
+      <li><a href="/blog/dst-gap-us-europe-meetings/">The US–Europe DST Gap: Why Recurring Meetings Move</a></li>
       <li><a href="/blog/how-to-schedule-meetings-across-time-zones/">How to Schedule Meetings Across Multiple Time Zones (Step-by-Step)</a></li>
       <li><a href="/blog/what-is-timezone-overlap/">What Is Timezone Overlap? A Complete Guide for Remote Teams</a></li>
       <li><a href="/blog/best-free-timezone-overlap-tools/">7 Best Free Time Zone Overlap Tools for Remote Teams</a></li>
