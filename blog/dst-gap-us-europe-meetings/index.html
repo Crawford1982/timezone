@@ -46,7 +46,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     "url": "https://synczones.app"
   },
   "datePublished": "2026-03-01",
-  "dateModified": "2026-03-01",
+  "dateModified": "2026-12-23",
   "mainEntityOfPage": "https://synczones.app/blog/dst-gap-us-europe-meetings/",
   "keywords": "daylight saving time, remote team meetings, DST gap, US Europe scheduling"
 }</script>
@@ -227,7 +227,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   <div class="callout">
     <strong>The 2026 spring danger windows:</strong><br>
     <strong>March 8–28:</strong> US has sprung forward; UK &amp; EU have not. US-Europe offset is temporarily 1 hour narrower than normal.<br>
-    <strong>October 25 – November 1:</strong> UK &amp; EU have fallen back; US has not. US-Europe offset is temporarily 1 hour wider than normal.
+    <strong>October 25 – November 1:</strong> UK &amp; EU have fallen back; US has not. US-Europe offset is again 1 hour narrower than normal.
   </div>
 
   <h2 id="which-pairs-affected">Which timezone pairs are affected during the gap?</h2>
@@ -246,27 +246,27 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <tbody>
       <tr>
         <td>New York ↔ London</td>
-        <td>5 hrs (EST/GMT) or 4 hrs (EDT/BST)</td>
+        <td>5 hrs</td>
         <td>4 hrs (US forward, UK not yet)</td>
-        <td>Meetings shift 1 hr earlier for US</td>
+        <td>New York-set meetings land 1 hr earlier in London</td>
       </tr>
       <tr>
         <td>New York ↔ Berlin / Paris</td>
-        <td>6 hrs (EST/CET) or 5 hrs (EDT/CEST)</td>
+        <td>6 hrs</td>
         <td>5 hrs during gap</td>
-        <td>Meetings shift 1 hr earlier for US</td>
+        <td>New York-set meetings land 1 hr earlier in Europe</td>
       </tr>
       <tr>
         <td>Chicago ↔ London</td>
-        <td>6 hrs (CST/GMT) or 5 hrs (CDT/BST)</td>
+        <td>6 hrs</td>
         <td>5 hrs during gap</td>
-        <td>Meetings shift 1 hr earlier for US</td>
+        <td>Chicago-set meetings land 1 hr earlier in London</td>
       </tr>
       <tr>
         <td>Los Angeles ↔ London</td>
-        <td>8 hrs (PST/GMT) or 7 hrs (PDT/BST)</td>
+        <td>8 hrs</td>
         <td>7 hrs during gap</td>
-        <td>Meetings shift 1 hr earlier for US</td>
+        <td>LA-set meetings land 1 hr earlier in London</td>
       </tr>
       <tr>
         <td>New York ↔ India (IST)</td>
@@ -302,10 +302,10 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   <p>Run a calendar search for all recurring meetings that involve people in different DST regions. Flag any that span a US-Europe or US-Australia boundary. These are your high-risk meetings.</p>
 
   <h3>Step 2: Visualise the new overlap window</h3>
-  <p>Use a <a href="https://synczones.app">timezone overlap visualiser like SyncZones</a> to see your team's shared business hours under the new offset. During the March 8–28 gap, the US-Europe overlap window narrows by one hour. For teams already squeezed into a 2–3 hour working overlap, losing an hour can mean losing your only viable meeting slot.</p>
+  <p>Use a <a href="https://synczones.app">timezone overlap visualiser like SyncZones</a> to see your team's shared business hours under the new offset. During the March 8–28 gap, the US-Europe overlap on 9–5 hours actually grows by one hour; the risk is that fixed meetings move for one side. For teams already squeezed into a 2–3 hour working overlap, losing an hour can mean losing your only viable meeting slot.</p>
 
   <h3>Step 3: Send a one-time heads-up to affected teammates</h3>
-  <p>A simple Slack message goes a long way: "Heads up — from March 8, our 10 AM ET standup will feel like 3 PM your time instead of 4 PM (UK). This lasts until March 29 when UK/EU clocks catch up. No calendar change needed — just be aware the local time shifts for three weeks." Include a <a href="https://synczones.app">shared SyncZones link</a> so everyone can see the overlap visually.</p>
+  <p>A simple Slack message goes a long way: "Heads up — from March 8, our 10 AM ET standup will be at 2 PM UK time instead of 3 PM. This lasts until March 29 when UK/EU clocks catch up. No calendar change needed — just be aware the local time shifts for three weeks." Include a <a href="https://synczones.app">shared SyncZones link</a> so everyone can see the overlap visually.</p>
 
   <h3>Step 4: Consider UTC-anchored scheduling for critical meetings</h3>
   <p>For meetings that must stay at a consistent time regardless of DST — engineering syncs, client calls, board updates — consider scheduling them in UTC. Any calendar app can display a UTC-anchored event in local time, and it will adjust automatically as clocks change. This doesn't fix the gap, but it moves the cognitive burden from "which slot survives the transition" to "what UTC time works for everyone year-round."</p>
